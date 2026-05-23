@@ -1,0 +1,50 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: leandrocahuana-api-deployment
+  namespace: leandrocahuana-api-ns
+  labels:
+    app: leandrocahuana-api
+
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: leandrocahuana-api
+  template:
+    metadata:
+      labels:
+        app: leandrocahuana-api
+    spec:
+      containers:
+        - name: leandrocahuana-api
+          image: cahuanaleandro248/leandrocahuana-api:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8085
+          env:
+            - name: APP_ENV
+              valueFrom:
+                configMapKeyRef:
+                  key: APP_ENV
+                  name: leandrocahuana-api-config
+            - name: APP_VERSION
+              valueFrom:
+                configMapKeyRef:
+                  key: APP_VERSION
+                  name: leandrocahuana-api-config
+            - name: APP_PORT
+              valueFrom:
+                configMapKeyRef:
+                  key: APP_PORT
+                  name: leandrocahuana-api-config
+            - name: SECRET_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  key: username
+                  name: leandrocahuana-api-secret
+            - name: SECRET_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  key: password
+                  name: leandrocahuana-api-secret
